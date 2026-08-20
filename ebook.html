@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>ebook-percetakan-interaktif</title>
+    <link rel='stylesheet' href='https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css'>
+</head>
+<body>
+    <div class='container'>
+        <div class='content mt-4'>
+            <!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>MASTER PERCETAKAN — Ebook Interaktif & Kalkulator Bisnis</title>
+    <!-- Tailwind + Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 800: '#0f172a', 900: '#0a0f1d', 950: '#050811' },
+                        electric: '#2563eb',
+                        electricHover: '#1d4ed8',
+                        brandOrange: '#f97316',
+                        brandYellow: '#eab308',
+                        brandPurple: '#8b5cf6',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .glass-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); }
+        .dark .glass-card { background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.08); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
+        @media print {
+            body { background: white !important; color: black !important; font-size: 11pt; }
+            .no-print, nav, header, footer, .bottom-nav, #toastContainer, button:not(.print-btn), .interactive-controls { display: none !important; }
+            .page-section { display: block !important; page-break-after: always; opacity: 1 !important; transform: none !important; box-shadow: none !important; border: 1px solid #e2e8f0 !important; padding: 0.5cm !important; margin: 0 !important; background: white !important; }
+            .glass-card { background: white !important; border: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+            .print-full-width { width: 100% !important; max-width: 100% !important; }
+            .print-break-inside-prevent { page-break-inside: avoid; }
+            .dark { color-scheme: light !important; }
+            .text-white { color: #0f172a !important; }
+            .bg-navy-900, .bg-navy-950, .bg-slate-900 { background: white !important; color: #0f172a !important; }
+            .bg-gradient-to-r, .bg-gradient-to-br { background: white !important; }
+            .text-brandYellow { color: #eab308 !important; }
+            .text-electric { color: #2563eb !important; }
+            .text-brandOrange { color: #f97316 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-navy-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 custom-scrollbar">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateToPage(1)">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-electric via-brandOrange to-brandYellow flex items-center justify-center text-white font-black text-xl shadow-md shadow-electric/20"><i class="fa-solid fa-print"></i></div>
+                <div><h1 class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-electric via-brandOrange to-brandYellow bg-clip-text text-transparent">MASTER PERCETAKAN</h1></div>
+            </div>
+            <div class="flex items-center gap-1 sm:gap-2">
+                <button onclick="toggleSearchModal(true)" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Cari"><i class="fa-solid fa-magnifying-glass text-electric"></i></button>
+                <button onclick="toggleTocModal(true)" class="p-2 rounded-lg bg-electric/10 text-electric hover:bg-electric/20 font-semibold text-xs sm:text-sm transition"><i class="fa-solid fa-list-ul"></i></button>
+                <button onclick="navigateToPage(8)" class="p-2 rounded-lg bg-brandOrange/10 text-brandOrange hover:bg-brandOrange/20 transition"><i class="fa-solid fa-calculator"></i></button>
+                <button onclick="handlePrintOrPdf()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"><i class="fa-solid fa-print text-emerald-500"></i></button>
+                <button id="themeToggleBtn" onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i class="fa-solid fa-moon text-lg dark:hidden"></i><i class="fa-solid fa-sun text-lg hidden dark:block text-amber-400"></i></button>
+            </div>
+        </div>
+        <div class="w-full bg-slate-200 dark:bg-slate-800 h-1"><div id="topProgressBar" class="bg-gradient-to-r from-electric via-brandOrange to-brandYellow h-1 w-1/20 transition-all duration-300"></div></div>
+    </header>
+
+    <!-- ==================== TOP BAR INFO ==================== -->
+    <div class="no-print bg-slate-200/70 dark:bg-navy-900/80 border-b border-slate-300/50 dark:border-slate-800/80 py-2 px-4 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span id="userLevelBadge" class="px-2.5 py-0.5 rounded-full font-bold bg-electric text-white text-[11px] shadow-sm">LEVEL 1 — PEMULA</span>
+                <span class="text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">•</span>
+                <span id="chapterProgressText" class="font-semibold text-slate-700 dark:text-slate-300">BAB 01 / 25</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="readingProgressPercent" class="text-slate-500 dark:text-slate-400 font-medium">Progress: 4%</span>
+                <button onclick="navigateToPage(19)" class="text-electric dark:text-blue-400 hover:underline font-semibold flex items-center gap-1"><i class="fa-solid fa-certificate text-amber-500"></i> Sertifikat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24">
+
+        <!-- PAGE 01 — COVER -->
+        <section id="page-1" class="page-section space-y-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-blue-50/50 to-orange-50/30 dark:from-navy-900 dark:via-navy-800 dark:to-navy-950">
+                <div class="absolute -top-20 -right-20 w-80 h-80 bg-electric/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-brandOrange/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brandOrange/10 border border-brandOrange/30 text-brandOrange font-bold text-xs uppercase tracking-wider"><i class="fa-solid fa-fire text-amber-500"></i> UNTUK PEMULA • UMKM • OPERATOR • RESELLER</div>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1]">MASTER <span class="bg-gradient-to-r from-electric via-brandOrange to-brandYellow bg-clip-text text-transparent">PERCETAKAN</span></h1>
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-medium leading-relaxed">Panduan Praktis Memahami Produk, Bahan, Produksi, HPP, Harga Jual & Profit Percetakan Tanpa Takut Salah Hitung!</p>
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-800/80 border-l-4 border-brandOrange shadow-md text-slate-700 dark:text-slate-200 font-semibold text-sm sm:text-base italic">“Jangan cuma bisa mencetak. Kuasai cara menghitung, menentukan harga, dan menghasilkan keuntungan!”</div>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="navigateToPage(2)" class="px-8 py-4 rounded-xl bg-gradient-to-r from-electric to-blue-700 hover:from-electricHover hover:to-blue-800 text-white font-extrabold text-base shadow-lg shadow-electric/30 hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-3">🚀 MULAI BELAJAR <i class="fa-solid fa-arrow-right"></i></button>
+                            <button onclick="navigateToPage(3)" class="px-6 py-4 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-base transition flex items-center gap-2"><i class="fa-solid fa-list text-electric"></i> Daftar Isi</button>
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 grid grid-cols-2 gap-3 sm:gap-4 relative">
+                        <div class="space-y-3 sm:space-y-4"><div class="p-4 rounded-2xl bg-white dark:bg-slate-800 shadow-lg border border-slate-100 dark:border-slate-700 transform -rotate-2 hover:rotate-0 transition"><div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-id-card"></i></div><h3 class="font-bold text-sm">Kartu Nama & Brosur</h3><p class="text-xs text-slate-500 dark:text-slate-400">Digital Offset Printing</p></div><div class="p-4 rounded-2xl bg-white dark:bg-slate-800 shadow-lg border border-slate-100 dark:border-slate-700 transform rotate-1 hover:rotate-0 transition"><div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-boxes-packing"></i></div><h3 class="font-bold text-sm">Kemasan & Stiker</h3><p class="text-xs text-slate-500 dark:text-slate-400">Die Cut & Kiss Cut</p></div></div>
+                        <div class="space-y-3 sm:space-y-4 pt-6"><div class="p-4 rounded-2xl bg-white dark:bg-slate-800 shadow-lg border border-slate-100 dark:border-slate-700 transform rotate-2 hover:rotate-0 transition"><div class="w-10 h-10 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-scroll"></i></div><h3 class="font-bold text-sm">Banner & Spanduk</h3><p class="text-xs text-slate-500 dark:text-slate-400">Large Format Outdoor</p></div><div class="p-4 rounded-2xl bg-white dark:bg-slate-800 shadow-lg border border-slate-100 dark:border-slate-700 transform -rotate-1 hover:rotate-0 transition"><div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-shirt"></i></div><h3 class="font-bold text-sm">Sablon & Merch</h3><p class="text-xs text-slate-500 dark:text-slate-400">DTF & Sublimasi</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 02 — WELCOME -->
+        <section id="page-2" class="page-section hidden space-y-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-xl max-w-4xl mx-auto">
+                <div class="space-y-6 text-center"><span class="px-3 py-1 rounded-full bg-electric/10 text-electric font-bold text-xs uppercase tracking-wider">BAB 00 • PENGANTAR</span><h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">“Percetakan Itu Bukan Sekadar Cetak Kertas.”</h2><p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">Kesalahan paling mahal dalam bisnis percetakan bukan salah cetak. Kadang masalahnya justru jauh lebih sederhana dan fatal: <strong class="text-rose-600 dark:text-rose-400">ANDA SALAH HITUNG.</strong></p></div>
+                <div class="grid md:grid-cols-3 gap-6 my-10">
+                    <div class="p-6 rounded-2xl bg-rose-500/5 border border-rose-500/20 hover:border-rose-500/40 transition"><div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-triangle-exclamation"></i></div><h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-2">1. Salah Hitung Bahan</h3><p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Awalnya mengira 1 plano cukup, ternyata layout salah dan bahan kurang 30%. Profit langsung lenyap!</p></div>
+                    <div class="p-6 rounded-2xl bg-amber-500/5 border border-amber-500/20 hover:border-amber-500/40 transition"><div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-coins"></i></div><h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-2">2. Lupa Biaya Produksi</h3><p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Hanya menghitung biaya cetak & kertas. Biaya lis, listrik, waste, dan kirim lupa dimasukkan.</p></div>
+                    <div class="p-6 rounded-2xl bg-purple-500/5 border border-purple-500/20 hover:border-purple-500/40 transition"><div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-chart-line-down"></i></div><h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-2">3. Asal Banting Harga</h3><p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Menyamakan harga grosir tanpa tahu batas minimum order, membuat pesanan banyak tapi capeknya dapat, untungnya nihil.</p></div>
+                </div>
+                <div class="p-6 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-slate-800 dark:text-slate-200 text-center max-w-2xl mx-auto space-y-4"><p class="font-semibold text-base">Di dalam ebook interaktif ini, Anda akan dipandu step-by-step menggunakan alat simulasi & kalkulator siap pakai!</p><button onclick="navigateToPage(3)" class="px-8 py-3.5 rounded-xl bg-electric hover:bg-electricHover text-white font-bold text-sm shadow-lg shadow-electric/20 transition">LANJUT KE DAFTAR ISI <i class="fa-solid fa-arrow-right ml-2"></i></button></div>
+            </div>
+        </section>
+
+        <!-- PAGE 03 — DAFTAR ISI -->
+        <section id="page-3" class="page-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4"><div><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Daftar Isi Interaktif</h2><p class="text-sm text-slate-500 dark:text-slate-400">Pilih bab yang ingin Anda pelajari atau gunakan kalkulatornya langsung.</p></div><button onclick="navigateToPage(25)" class="px-4 py-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold text-xs flex items-center gap-2"><i class="fa-solid fa-bolt"></i> Quick Start</button></div>
+            <div id="tocChaptersGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- PAGE 04 — JENIS PRODUK -->
+        <section id="page-4" class="page-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4"><div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 01</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Katalog Produk Percetakan</h2><p class="text-sm text-slate-500 dark:text-slate-400">Mengenal variasi produk, material, metode, dan potensi margin keuntungan.</p></div>
+            <div class="flex flex-wrap gap-2" id="productCategoryFilters"><button onclick="filterProducts('all')" class="product-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-electric text-white shadow-sm">Semua</button><button onclick="filterProducts('kertas')" class="product-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Kertas</button><button onclick="filterProducts('stiker')" class="product-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Stiker</button><button onclick="filterProducts('banner')" class="product-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Banner</button><button onclick="filterProducts('apparel')" class="product-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Apparel</button><button onclick="filterProducts('merchandise')" class="product-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Merchandise</button><button onclick="filterProducts('packaging')" class="product-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Packaging</button></div></div>
+            <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- PAGE 05 — UKURAN KERTAS & LAYOUT CALC -->
+        <section id="page-5" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 02</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Ukuran Kertas & Kalkulator Layout</h2><p class="text-sm text-slate-500 dark:text-slate-400">Ukuran kertas bukan cuma soal P × L. Yang lebih penting: BERAPA BANYAK PRODUK YANG BISA MASUK?</p></div>
+            <div class="glass-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800"><h3 class="font-extrabold text-lg mb-4 text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-ruler-combined text-electric"></i> Matriks Ukuran Standar</h3><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"><div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center"><span class="font-extrabold text-electric text-base">A3+</span><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">32 x 48 cm</p></div><div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center"><span class="font-extrabold text-electric text-base">SRA3</span><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">32 x 45 cm</p></div><div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center"><span class="font-extrabold text-slate-800 dark:text-slate-200 text-base">A4</span><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">21 x 29.7 cm</p></div><div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center"><span class="font-extrabold text-slate-800 dark:text-slate-200 text-base">F4</span><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">21.5 x 33 cm</p></div><div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center"><span class="font-extrabold text-amber-600 dark:text-amber-400 text-base">Plano A3</span><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">29.7 x 42 cm</p></div></div></div>
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-electric/30 shadow-xl bg-gradient-to-br from-white to-blue-50/30 dark:from-navy-900 dark:to-navy-800">
+                <div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-electric text-white flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-border-all"></i></div><div><h3 class="font-black text-xl text-slate-900 dark:text-white">Kalkulator Optimal Imposisi Layout</h3><p class="text-xs text-slate-500 dark:text-slate-400">Hitung presisi berapa item dapat dimuat dalam 1 lembar bahan master.</p></div></div>
+                <div class="grid md:grid-cols-12 gap-6">
+                    <div class="md:col-span-6 space-y-4">
+                        <div><label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Pilih Kertas Master</label><select id="layoutPaperPreset" onchange="applyLayoutPaperPreset()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold"><option value="31.5,47.5">A3+ Area Cetak (31.5 × 47.5 cm)</option><option value="31,44">SRA3 Area Cetak (31 × 44 cm)</option><option value="21,29.7">A4 (21 × 29.7 cm)</option><option value="79,109">Plano Besar (79 × 109 cm)</option><option value="custom">Custom Size...</option></select></div>
+                        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Lebar Kertas (cm)</label><input type="number" step="0.1" id="layoutPaperW" value="31.5" oninput="calculateLayout()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div><div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Panjang Kertas (cm)</label><input type="number" step="0.1" id="layoutPaperH" value="47.5" oninput="calculateLayout()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div></div>
+                        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Lebar Produk (cm)</label><input type="number" step="0.1" id="layoutItemW" value="9" oninput="calculateLayout()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div><div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Panjang Produk (cm)</label><input type="number" step="0.1" id="layoutItemH" value="5.5" oninput="calculateLayout()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div></div>
+                        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Bleed / Potong (mm)</label><input type="number" step="0.5" id="layoutBleed" value="2" oninput="calculateLayout()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div><div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Jarak Antar Item (mm)</label><input type="number" step="0.5" id="layoutGap" value="0" oninput="calculateLayout()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div></div>
+                    </div>
+                    <div class="md:col-span-6 flex flex-col justify-between bg-slate-900 text-white rounded-2xl p-6 shadow-inner">
+                        <div><span class="text-xs text-slate-400 font-bold uppercase tracking-widest">HASIL KAPASITAS OPTIMAL</span><div class="flex items-baseline gap-2 mt-2"><span id="layoutTotalPcs" class="text-5xl font-black text-brandYellow">25</span><span class="text-lg font-bold text-slate-300">Pcs / Lembar</span></div>
+                        <div class="mt-4 p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs space-y-1"><div class="flex justify-between"><span class="text-slate-400">Orientasi Tegak:</span><span id="layoutPortraitCount" class="font-bold">25 pcs (5 x 5)</span></div><div class="flex justify-between"><span class="text-slate-400">Orientasi Miring:</span><span id="layoutLandscapeCount" class="font-bold">24 pcs (3 x 8)</span></div><div class="flex justify-between text-emerald-400"><span>Orientasi Terpilih:</span><span id="layoutBestOrientation" class="font-bold">Tegak (Max Efficiency)</span></div></div></div>
+                        <div class="mt-6"><label class="block text-xs font-bold text-slate-400 mb-2">Visualisasi Estimasi Susunan</label><div id="layoutCanvasVisual" class="w-full h-36 bg-slate-800 rounded-xl border border-slate-700 p-2 flex flex-wrap gap-1 content-start overflow-hidden relative"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 06 — MENGENAL BAHAN -->
+        <section id="page-6" class="page-section hidden space-y-6">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 03</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Katalog Bahan / Material Cetak</h2><p class="text-sm text-slate-500 dark:text-slate-400">Pahami jenis kertas, stiker, dan bahan outdoor beserta penggunaannya agar tidak salah pilih bahan.</p></div>
+            <div id="materialsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- PAGE 07 — FORMULA DASAR -->
+        <section id="page-7" class="page-section hidden space-y-6">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 04</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Formula Dasar & Rumus Wajib</h2><p class="text-sm text-slate-500 dark:text-slate-400">7 Rumus dasar matematika cetak yang harus Anda hafal di luar kepala.</p></div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2"><span class="px-2.5 py-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold text-xs">RUMUS 1</span><h3 class="font-bold text-base text-slate-900 dark:text-white">Kebutuhan Lembar Master</h3><div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 font-mono text-sm font-bold text-electric">Jumlah Order ÷ Kapasitas Layout</div><p class="text-xs text-slate-500">Contoh: 1.000 kartu ÷ 25 pcs/lembar = 40 lembar A3+.</p></div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2"><span class="px-2.5 py-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold text-xs">RUMUS 2</span><h3 class="font-bold text-base text-slate-900 dark:text-white">Biaya Kebutuhan Kertas</h3><div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 font-mono text-sm font-bold text-electric">Jumlah Lembar × Harga Bahan Per Lembar</div><p class="text-xs text-slate-500">Contoh: 40 lembar × Rp2.500 = Rp100.000.</p></div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2"><span class="px-2.5 py-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold text-xs">RUMUS 3</span><h3 class="font-bold text-base text-slate-900 dark:text-white">Biaya Cetak Production</h3><div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 font-mono text-sm font-bold text-electric">Jumlah Lembar × Tarif Cetak Per Lembar</div><p class="text-xs text-slate-500">Contoh: 40 lembar × Rp3.000 = Rp120.000.</p></div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2"><span class="px-2.5 py-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-extrabold text-xs">RUMUS 4</span><h3 class="font-bold text-base text-slate-900 dark:text-white">Estimasi Waste (Susut Produksi)</h3><div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 font-mono text-sm font-bold text-amber-600 dark:text-amber-400">Total Kebutuhan Lembar × (1 + % Waste)</div><p class="text-xs text-slate-500">Kebutuhan 40 lembar + 5% waste = 42 lembar yang dicetak.</p></div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2 md:col-span-2"><span class="px-2.5 py-1 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-extrabold text-xs">RUMUS HPP TOTAL</span><h3 class="font-bold text-base text-slate-900 dark:text-white">Harga Pokok Penjualan (HPP Total)</h3><div class="p-4 rounded-xl bg-slate-900 text-emerald-400 font-mono text-sm font-bold">HPP = (Bahan + Cetak + Finishing + Jasa Desain + Tenaga Kerja + Packing + Pengiriman) × (1 + % Waste)</div></div>
+            </div>
+        </section>
+
+        <!-- PAGE 08 — KALKULATOR HPP UTAMA -->
+        <section id="page-8" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 05 • FITUR UTAMA</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Kalkulator HPP & Harga Jual Universal</h2><p class="text-sm text-slate-500 dark:text-slate-400">Masukkan komponen biaya produksi lengkap untuk menghasilkan HPP presisi dan harga jual ideal.</p></div>
+            <div class="grid lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg space-y-5">
+                    <h3 class="font-extrabold text-lg text-slate-900 dark:text-white flex items-center justify-between"><span><i class="fa-solid fa-sliders text-electric mr-2"></i> Input Data Pesanan</span><button onclick="resetHppCalculator()" class="text-xs font-semibold text-rose-500 hover:underline"><i class="fa-solid fa-rotate-left"></i> Reset</button></h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2"><label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Nama Produk</label><input type="text" id="hppProductName" value="Kartu Nama Premium" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Jumlah Order (Pcs)</label><input type="number" id="hppQty" value="500" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Kapasitas Pcs/Lembar</label><input type="number" id="hppPcsPerSheet" value="25" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Harga Kertas/Lembar (Rp)</label><input type="number" id="hppPaperPrice" value="2500" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Tarif Cetak/Lembar (Rp)</label><input type="number" id="hppPrintPrice" value="3000" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Finishing Per Unit (Rp)</label><input type="number" id="hppFinishingPrice" value="100" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Biaya Desain / Set (Rp)</label><input type="number" id="hppDesignPrice" value="25000" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Biaya Tenaga Kerja (Rp)</label><input type="number" id="hppLaborPrice" value="15000" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Biaya Packing & Kirim (Rp)</label><input type="number" id="hppPackingPrice" value="10000" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Persentase Waste (%)</label><input type="number" id="hppWastePercent" value="5" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Target Margin Profit (%)</label><input type="number" id="hppMarginPercent" value="40" oninput="calculateMainHPP()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold"></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 space-y-6">
+                    <div id="hppResultCard" class="bg-navy-900 text-white p-6 sm:p-8 rounded-3xl shadow-2xl border border-slate-800 space-y-6 relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-electric/20 rounded-full blur-2xl"></div>
+                        <span class="text-xs text-slate-400 font-bold uppercase tracking-widest block">RINGKASAN BIAYA & HARGA JUAL</span>
+                        <div class="space-y-1 border-b border-slate-800 pb-4"><span class="text-xs text-slate-400">Total HPP Produksi:</span><div id="resTotalHpp" class="text-3xl font-black text-rose-400">Rp 0</div><span id="resHppPerPcs" class="text-xs text-slate-400 block mt-1">Rp 0 / pcs</span></div>
+                        <div class="space-y-1 border-b border-slate-800 pb-4"><span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Rekomendasi Harga Jual Total:</span><div id="resSellingPrice" class="text-4xl font-black text-brandYellow">Rp 0</div><div class="flex justify-between items-center text-xs text-slate-300 mt-1"><span>Harga Per Pcs: <strong id="resPricePerPcs" class="text-white">Rp 0</strong></span><span>Profit Net: <strong id="resProfitAmount" class="text-emerald-400">Rp 0</strong></span></div></div>
+                        <div class="text-xs space-y-2 text-slate-300"><div class="flex justify-between"><span>Kebutuhan Kertas Net + Waste:</span><span id="resSheetCount" class="font-bold">21 Lembar</span></div><div class="flex justify-between"><span>Total Biaya Bahan:</span><span id="resMaterialCost" class="font-bold">Rp 0</span></div><div class="flex justify-between"><span>Total Biaya Cetak:</span><span id="resPrintCost" class="font-bold">Rp 0</span></div><div class="flex justify-between"><span>Finishing & Operasional:</span><span id="resOperationalCost" class="font-bold">Rp 0</span></div></div>
+                        <div class="grid grid-cols-2 gap-2 pt-2"><button onclick="copyHppResult()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold transition flex items-center justify-center gap-2"><i class="fa-solid fa-copy"></i> Salin</button><button onclick="handlePrintOrPdf()" class="px-4 py-3 rounded-xl bg-electric hover:bg-electricHover text-xs font-bold transition flex items-center justify-center gap-2"><i class="fa-solid fa-print"></i> Cetak / PDF</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 09 — SIMULASI KARTU NAMA & BROSUR -->
+        <section id="page-9" class="page-section hidden space-y-6">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 06</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Simulasi Studi Kasus: Kartu Nama & Brosur</h2><p class="text-sm text-slate-500 dark:text-slate-400">Contoh perhitungan nyata step-by-step untuk order Kartu Nama dan Brosur A5.</p></div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-id-card"></i></div><div><h3 class="font-bold text-lg text-slate-900 dark:text-white">Simulasi 5 Box Kartu Nama</h3><p class="text-xs text-slate-500">500 Pcs • Art Carton 260gsm • Laminasi Doff</p></div></div><table class="w-full text-xs"><tbody class="divide-y divide-slate-200 dark:divide-slate-700"><tr><td class="py-2 text-slate-500">Bahan (20 lembar A3+)</td><td class="py-2 font-bold text-right">Rp 50.000</td></tr><tr><td class="py-2 text-slate-500">Cetak Digital (20 lembar)</td><td class="py-2 font-bold text-right">Rp 60.000</td></tr><tr><td class="py-2 text-slate-500">Laminasi Doff 2 Sisi</td><td class="py-2 font-bold text-right">Rp 40.000</td></tr><tr><td class="py-2 text-slate-500">Potong & Box Kartu Nama</td><td class="py-2 font-bold text-right">Rp 15.000</td></tr><tr><td class="py-2 text-slate-500">Waste Produksi (5%)</td><td class="py-2 font-bold text-right">Rp 8.250</td></tr><tr class="bg-slate-100 dark:bg-slate-800"><td class="py-2.5 font-bold">TOTAL HPP (5 Box)</td><td class="py-2.5 font-black text-rose-500 text-right">Rp 173.250</td></tr><tr class="bg-emerald-500/10"><td class="py-2.5 font-bold text-emerald-600 dark:text-emerald-400">Harga Jual Rp45.000/box</td><td class="py-2.5 font-black text-emerald-600 dark:text-emerald-400 text-right">Rp 225.000</td></tr></tbody></table></div>
+                <div class="glass-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-newspaper"></i></div><div><h3 class="font-bold text-lg text-slate-900 dark:text-white">Simulasi 1.000 Pcs Brosur A5</h3><p class="text-xs text-slate-500">Art Paper 120gsm • Cetak 2 Sisi Fullcolor</p></div></div><table class="w-full text-xs"><tbody class="divide-y divide-slate-200 dark:divide-slate-700"><tr><td class="py-2 text-slate-500">Kertas Art Paper (250 lembar A3+)</td><td class="py-2 font-bold text-right">Rp 375.000</td></tr><tr><td class="py-2 text-slate-500">Cetak Offset/Digital (250 lembar)</td><td class="py-2 font-bold text-right">Rp 625.000</td></tr><tr><td class="py-2 text-slate-500">Ongkos Potong & Sisir A5</td><td class="py-2 font-bold text-right">Rp 25.000</td></tr><tr><td class="py-2 text-slate-500">Waste Produksi (5%)</td><td class="py-2 font-bold text-right">Rp 51.250</td></tr><tr class="bg-slate-100 dark:bg-slate-800"><td class="py-2.5 font-bold">TOTAL HPP (1.000 pcs)</td><td class="py-2.5 font-black text-rose-500 text-right">Rp 1.076.250</td></tr><tr class="bg-emerald-500/10"><td class="py-2.5 font-bold text-emerald-600 dark:text-emerald-400">Harga Jual Rp1.600/pcs</td><td class="py-2.5 font-black text-emerald-600 dark:text-emerald-400 text-right">Rp 1.600.000</td></tr></tbody></table></div>
+            </div>
+        </section>
+
+        <!-- PAGE 10 — STIKER & BANNER CALCULATOR -->
+        <section id="page-10" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 07</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Kalkulator Khusus Stiker & Banner</h2><p class="text-sm text-slate-500 dark:text-slate-400">Kalkulator spesifik untuk menghitung stiker cutting/kiss cut dan spanduk outdoor per meter persegi.</p></div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4"><h3 class="font-black text-lg text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-scroll text-orange-500"></i> Kalkulator Spanduk / Banner</h3><div class="grid grid-cols-2 gap-3 text-xs"><div><label class="font-bold text-slate-600 dark:text-slate-300">Lebar (Meter)</label><input type="number" step="0.1" id="bannerW" value="3" oninput="calculateBanner()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Tinggi (Meter)</label><input type="number" step="0.1" id="bannerH" value="1" oninput="calculateBanner()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Harga Modal/m² (Rp)</label><input type="number" id="bannerCostSq" value="15000" oninput="calculateBanner()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Biaya Mata Ayam (Rp)</label><input type="number" id="bannerEyeletCost" value="4000" oninput="calculateBanner()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div class="col-span-2"><label class="font-bold text-slate-600 dark:text-slate-300">Target Profit Margin (%)</label><input type="number" id="bannerMargin" value="50" oninput="calculateBanner()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div></div><div class="p-4 rounded-2xl bg-navy-900 text-white space-y-2"><div class="flex justify-between text-xs text-slate-400"><span>Total Luas: <strong id="bannerAreaRes" class="text-white">3.0 m²</strong></span><span>HPP Total: <strong id="bannerHppRes" class="text-rose-400">Rp 49.000</strong></span></div><div class="pt-2 border-t border-slate-800 flex justify-between items-baseline"><span class="text-xs font-bold text-amber-400">Harga Jual Rekomendasi:</span><span id="bannerPriceRes" class="text-2xl font-black text-brandYellow">Rp 98.000</span></div></div></div>
+                <div class="glass-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4"><h3 class="font-black text-lg text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-tags text-purple-500"></i> Kalkulator Stiker Label</h3><div class="grid grid-cols-2 gap-3 text-xs"><div><label class="font-bold text-slate-600 dark:text-slate-300">Ukuran Stiker (cm)</label><input type="number" step="0.5" id="stkSize" value="5" oninput="calculateSticker()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1" placeholder="Diameter/Sisi"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Jumlah Order (Pcs)</label><input type="number" id="stkQty" value="500" oninput="calculateSticker()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Biaya Cetak + Bahan/A3+</label><input type="number" id="stkSheetCost" value="10000" oninput="calculateSticker()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Jasa Kiss Cut/A3+</label><input type="number" id="stkCutCost" value="3000" oninput="calculateSticker()" class="w-full p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div></div><div class="p-4 rounded-2xl bg-navy-900 text-white space-y-2"><div class="flex justify-between text-xs text-slate-400"><span>Lembar A3+ Dibutuhkan: <strong id="stkSheetsRes" class="text-white">10 Lembar</strong></span><span>HPP Per Pcs: <strong id="stkHppPcsRes" class="text-rose-400">Rp 260</strong></span></div><div class="pt-2 border-t border-slate-800 flex justify-between items-baseline"><span class="text-xs font-bold text-amber-400">Harga Jual Per Pcs:</span><span id="stkPricePcsRes" class="text-2xl font-black text-brandYellow">Rp 500</span></div></div></div>
+            </div>
+        </section>
+
+        <!-- PAGE 11 — FINISHING -->
+        <section id="page-11" class="page-section hidden space-y-6">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 08</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Panduan Finishing Percetakan</h2><p class="text-sm text-slate-500 dark:text-slate-400">Teknik finishing meningkatkan nilai jual produk hingga 300%. Jangan memasukkan finishing kecuali pembeli rela membayar!</p></div>
+            <div class="overflow-x-auto"><table class="w-full text-left text-xs bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700"><thead class="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 uppercase font-black"><tr><th class="p-3.5">Jenis Finishing</th><th class="p-3.5">Fungsi & Efek</th><th class="p-3.5">Cocok Untuk</th><th class="p-3.5">Dampak Ke Harga</th></tr></thead><tbody class="divide-y divide-slate-200 dark:divide-slate-700"><tr><td class="p-3.5 font-bold text-electric">Laminasi Glossy</td><td class="p-3.5">Mengkilap, tahan air ringan, warna lebih pekat.</td><td class="p-3.5">Brosur, Kartu Nama, Cover Buku.</td><td class="p-3.5 text-emerald-600 font-bold">+15% - 25%</td></tr><tr><td class="p-3.5 font-bold text-electric">Laminasi Doff / Matte</td><td class="p-3.5">Mewah, elegan, tidak memantulkan cahaya.</td><td class="p-3.5">Undangan Premium, Undangan Hardcover.</td><td class="p-3.5 text-emerald-600 font-bold">+20% - 30%</td></tr><tr><td class="p-3.5 font-bold text-electric">Hot Print / Foil Gold/Silver</td><td class="p-3.5">Efek emas/perak mengkilap emboss timbul.</td><td class="p-3.5">Logo Sertifikat, Undangan Mewah.</td><td class="p-3.5 text-emerald-600 font-bold">+50% - 100%</td></tr><tr><td class="p-3.5 font-bold text-electric">Spot UV</td><td class="p-3.5">Efek mengkilap hanya di area/logo tertentu.</td><td class="p-3.5">Kartu Nama Eksekutif, Cover Katalog.</td><td class="p-3.5 text-emerald-600 font-bold">+40% - 80%</td></tr></tbody></table></div>
+        </section>
+
+        <!-- PAGE 12 — MARKUP VS MARGIN -->
+        <section id="page-12" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 09</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Strategi Harga: Markup vs Profit Margin</h2><p class="text-sm text-slate-500 dark:text-slate-400">Banyak pebisnis percetakan rugi karena mengira Markup 30% sama dengan Margin Profit 30%!</p></div>
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6"><div class="grid md:grid-cols-2 gap-6"><div><label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Masukkan HPP Modal (Rp)</label><input type="number" id="strategyHpp" value="100000" oninput="calculateMarkupVsMargin()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold text-lg"></div><div><label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Target Persentase (%)</label><input type="number" id="strategyPercent" value="30" oninput="calculateMarkupVsMargin()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold text-lg"></div></div><div class="grid md:grid-cols-2 gap-6"><div class="p-6 rounded-2xl bg-blue-500/10 border border-blue-500/30 space-y-2"><span class="px-2.5 py-1 rounded bg-blue-500 text-white font-extrabold text-xs">METODE MARKUP</span><h3 class="font-extrabold text-lg text-slate-900 dark:text-white">Harga Jual = HPP × (1 + %Markup)</h3><div id="resMarkupPrice" class="text-3xl font-black text-electric">Rp 130.000</div><p class="text-xs text-slate-500">Profit yang didapat: <strong id="resMarkupProfit" class="text-slate-800 dark:text-slate-200">Rp 30.000</strong></p></div><div class="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2"><span class="px-2.5 py-1 rounded bg-emerald-500 text-white font-extrabold text-xs">METODE MARGIN PROFIT</span><h3 class="font-extrabold text-lg text-slate-900 dark:text-white">Harga Jual = HPP ÷ (1 - %Margin)</h3><div id="resMarginPrice" class="text-3xl font-black text-emerald-500">Rp 142.857</div><p class="text-xs text-slate-500">Profit bersih aman: <strong id="resMarginProfit" class="text-slate-800 dark:text-slate-200">Rp 42.857</strong></p></div></div></div>
+        </section>
+
+        <!-- PAGE 13 — HARGA GROSIR -->
+        <section id="page-13" class="page-section hidden space-y-6">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 10</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Matriks Harga Grosir & Reseller</h2><p class="text-sm text-slate-500 dark:text-slate-400">Tabel harga bertingkat otomatis berdasarkan kuantitas order tanpa merusak batas profit.</p></div>
+            <div class="overflow-x-auto"><table class="w-full text-left text-xs bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700"><thead class="bg-navy-900 text-white font-bold"><tr><th class="p-3.5">Kuantitas Order</th><th class="p-3.5">Diskon Tier</th><th class="p-3.5">Harga Per Pcs</th><th class="p-3.5">Total Omzet</th><th class="p-3.5">Total Profit</th></tr></thead><tbody class="divide-y divide-slate-200 dark:divide-slate-700 font-semibold"><tr><td class="p-3.5">1 - 10 Pcs</td><td class="p-3.5 text-slate-400">Normal (0%)</td><td class="p-3.5">Rp 10.000</td><td class="p-3.5">Rp 100.000</td><td class="p-3.5 text-emerald-500">Rp 50.000</td></tr><tr><td class="p-3.5">50 Pcs</td><td class="p-3.5 text-amber-500">Diskon 10%</td><td class="p-3.5">Rp 9.000</td><td class="p-3.5">Rp 450.000</td><td class="p-3.5 text-emerald-500">Rp 200.000</td></tr><tr><td class="p-3.5">100 Pcs</td><td class="p-3.5 text-amber-500">Diskon 15%</td><td class="p-3.5">Rp 8.500</td><td class="p-3.5">Rp 850.000</td><td class="p-3.5 text-emerald-500">Rp 350.000</td></tr><tr><td class="p-3.5">500 Pcs</td><td class="p-3.5 text-emerald-500">Reseller (25%)</td><td class="p-3.5">Rp 7.500</td><td class="p-3.5">Rp 3.750.000</td><td class="p-3.5 text-emerald-500">Rp 1.250.000</td></tr></tbody></table></div>
+        </section>
+
+        <!-- PAGE 14 — PAKET BUNDLING -->
+        <section id="page-14" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 11</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Paket Bundling & Workflow Order</h2><p class="text-sm text-slate-500 dark:text-slate-400">Tingkatkan keranjang belanja pelanggan dengan paket bundling usaha.</p></div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl border border-electric/30 space-y-4 relative overflow-hidden"><span class="px-2.5 py-1 rounded bg-electric text-white font-bold text-[10px] uppercase">Best Seller</span><h3 class="font-extrabold text-lg text-slate-900 dark:text-white">PAKET UMKM STARTER</h3><ul class="text-xs space-y-2 text-slate-600 dark:text-slate-300"><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>500 Kartu Nama Art Carton</li><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>100 Stiker Label Produk</li><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>100 Brosur Promosi A5</li></ul><div class="pt-4 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center"><span class="text-xs text-slate-400 line-through">Rp 350.000</span><span class="text-xl font-black text-brandOrange">Rp 280.000</span></div></div>
+                <div class="glass-card p-6 rounded-2xl border border-brandOrange/30 space-y-4"><span class="px-2.5 py-1 rounded bg-brandOrange text-white font-bold text-[10px] uppercase">Lengkap</span><h3 class="font-extrabold text-lg text-slate-900 dark:text-white">PAKET BRANDING BRAND</h3><ul class="text-xs space-y-2 text-slate-600 dark:text-slate-300"><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>1.000 Stiker Cut Vinyl</li><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>1 Banner Outdoor 3x1m</li><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>2 Buku Nota NCR 2 Ply</li></ul><div class="pt-4 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center"><span class="text-xs text-slate-400 line-through">Rp 650.000</span><span class="text-xl font-black text-brandOrange">Rp 499.000</span></div></div>
+                <div class="glass-card p-6 rounded-2xl border border-purple-500/30 space-y-4"><span class="px-2.5 py-1 rounded bg-purple-500 text-white font-bold text-[10px] uppercase">Corporate</span><h3 class="font-extrabold text-lg text-slate-900 dark:text-white">PAKET EVENT & SEMINAR</h3><ul class="text-xs space-y-2 text-slate-600 dark:text-slate-300"><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>50 ID Card Tali Lanyard</li><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>50 Sertifikat Foil Emas</li><li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>1 Roll Up Banner</li></ul><div class="pt-4 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center"><span class="text-xs text-slate-400 line-through">Rp 1.200.000</span><span class="text-xl font-black text-brandOrange">Rp 890.000</span></div></div>
+            </div>
+        </section>
+
+        <!-- PAGE 15 — FORM ORDER WHATSAPP -->
+        <section id="page-15" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 12</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Form Order Interaktif VIA WhatsApp</h2><p class="text-sm text-slate-500 dark:text-slate-400">Buat pesanan langsung terformat rapi dan terkirim ke WhatsApp percetakan Anda.</p></div>
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl max-w-2xl mx-auto space-y-4"><div class="grid grid-cols-2 gap-4 text-xs"><div><label class="font-bold text-slate-600 dark:text-slate-300">Nama Pelanggan</label><input type="text" id="orderCustName" placeholder="Contoh: Budi Santoso" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Produk Percetakan</label><input type="text" id="orderProduct" placeholder="Kartu Nama / Banner / Stiker" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Jumlah Order</label><input type="text" id="orderQty" placeholder="5 Box / 1.000 Lembar" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Bahan / Material</label><input type="text" id="orderMaterial" placeholder="Art Carton 260gsm" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div></div><button onclick="sendOrderToWhatsApp()" class="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> KIRIM ORDER VIA WHATSAPP</button></div>
+        </section>
+
+        <!-- PAGE 16 — CHECKLIST PRE-PRESS -->
+        <section id="page-16" class="page-section hidden space-y-6">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 13</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Checklist Wajib Sebelum Cetak</h2><p class="text-sm text-slate-500 dark:text-slate-400">Cek persil ini sebelum mengirim file ke mesin cetak untuk mencegah salah cetak.</p></div>
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6"><div class="flex justify-between items-center bg-slate-100 dark:bg-slate-900 p-4 rounded-2xl"><span class="font-bold text-sm text-slate-800 dark:text-slate-200">Status Checklist Pre-Press:</span><span id="checklistProgressBadge" class="px-3 py-1 rounded-full font-black text-xs bg-amber-500/20 text-amber-600 dark:text-amber-400">0 / 12 SELESAI</span></div><div id="prepressChecklistGrid" class="grid sm:grid-cols-2 gap-3 text-xs"></div></div>
+        </section>
+
+        <!-- PAGE 17 — SIMULATOR BISNIS -->
+        <section id="page-17" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 14</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Simulator Potensi Bisnis Percetakan</h2><p class="text-sm text-slate-500 dark:text-slate-400">Hitung estimasi omzet dan profit bulanan toko cetak Anda berdasarkan volume harian.</p></div>
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6"><div class="grid sm:grid-cols-3 gap-4 text-xs"><div><label class="font-bold text-slate-600 dark:text-slate-300">Order Per Hari (Pcs/Box)</label><input type="number" id="simDailyOrders" value="10" oninput="runBusinessSimulator()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Harga Jual Rata-Rata (Rp)</label><input type="number" id="simAvgPrice" value="50000" oninput="runBusinessSimulator()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">HPP Rata-Rata (Rp)</label><input type="number" id="simAvgHpp" value="25000" oninput="runBusinessSimulator()" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div></div><div class="grid sm:grid-cols-3 gap-4 p-6 rounded-2xl bg-navy-900 text-white"><div><span class="text-xs text-slate-400 block">Omzet Bulanan (26 Hari):</span><span id="simMonthlyOmzet" class="text-2xl font-black text-brandYellow">Rp 13.000.000</span></div><div><span class="text-xs text-slate-400 block">Profit Bersih Bulanan:</span><span id="simMonthlyProfit" class="text-2xl font-black text-emerald-400">Rp 6.500.000</span></div><div><span class="text-xs text-slate-400 block">Potensi Profit Tahunan:</span><span id="simYearlyProfit" class="text-2xl font-black text-electric">Rp 78.000.000</span></div></div></div>
+        </section>
+
+        <!-- PAGE 18 — GLOSSARY -->
+        <section id="page-18" class="page-section hidden space-y-6">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">BAB 15</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Glosarium Istilah Percetakan</h2><p class="text-sm text-slate-500 dark:text-slate-400">Kamus cepat istilah teknis dunia cetak outdoor & indoor.</p></div>
+            <div id="glossaryAccordionContainer" class="space-y-3"></div>
+        </section>
+
+        <!-- PAGE 19 — SERTIFIKAT & CLOSING -->
+        <section id="page-19" class="page-section hidden space-y-8">
+            <div class="glass-card p-8 sm:p-12 rounded-3xl border border-amber-500/30 text-center space-y-6 bg-gradient-to-br from-amber-500/5 via-transparent to-electric/5"><div class="w-20 h-20 rounded-full bg-amber-500/20 text-amber-500 mx-auto flex items-center justify-center text-4xl shadow-xl"><i class="fa-solid fa-trophy"></i></div><h2 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white">SEKARANG ANDA MASTER PERCETAKAN!</h2><p class="text-slate-600 dark:text-slate-300 max-w-xl mx-auto text-base">Anda telah menguasai perhitungan bahan, layout optimal, HPP presisi, strategi markup, dan sistem closing jualan.</p><div class="max-w-md mx-auto space-y-3 no-print"><label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300">Masukkan Nama Untuk Sertifikat kelulusan:</label><input type="text" id="certUserName" placeholder="Nama Lengkap Anda" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-center font-extrabold text-base"><button onclick="generateCertificateModal()" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-sm shadow-xl hover:scale-105 transition">🖨️ CETAK SERTIFIKAT KELULUSAN</button></div></div>
+        </section>
+
+        <!-- PAGE 20 — QUOTATION GENERATOR -->
+        <section id="page-20" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">FITUR SPESIAL</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Generator Surat Penawaran (Quotation)</h2><p class="text-sm text-slate-500 dark:text-slate-400">Buat dokumen penawaran harga resmi profesional untuk klien corporate/UMKM.</p></div>
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6"><div class="grid sm:grid-cols-2 gap-4 text-xs"><div><label class="font-bold text-slate-600 dark:text-slate-300">Nama Perusahaan Anda</label><input type="text" id="quoteMyCompany" value="MASTER PRINT STUDIO" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div><div><label class="font-bold text-slate-600 dark:text-slate-300">Nama Klien / Instansi</label><input type="text" id="quoteClientName" value="PT Mitra Sejahtera" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold mt-1"></div></div><div class="space-y-2"><label class="font-bold text-xs text-slate-600 dark:text-slate-300">Detail Rincian Item Penawaran</label><div class="grid grid-cols-12 gap-2 text-xs"><input type="text" id="qItemDesc" placeholder="Deskripsi Barang" class="col-span-5 p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold"><input type="number" id="qItemQty" placeholder="Qty" value="1000" class="col-span-2 p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold"><input type="number" id="qItemPrice" placeholder="Harga Satuan" value="1500" class="col-span-3 p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold"><button onclick="addQuotationItem()" class="col-span-2 bg-electric text-white font-bold rounded-lg hover:bg-electricHover">+ Tambah</button></div></div><div class="overflow-x-auto"><table class="w-full text-left text-xs bg-slate-50 dark:bg-slate-900 rounded-xl overflow-hidden"><thead class="bg-slate-200 dark:bg-slate-800 font-bold"><tr><th class="p-3">Deskripsi Produk</th><th class="p-3">Qty</th><th class="p-3">Harga Satuan</th><th class="p-3">Subtotal</th></tr></thead><tbody id="quoteItemsTableBody"></tbody></table></div><div class="flex justify-end gap-3 pt-4"><button onclick="handlePrintOrPdf()" class="px-6 py-3 rounded-xl bg-electric text-white font-extrabold text-xs">🖨️ Cetak Surat Penawaran / PDF</button></div></div>
+        </section>
+
+        <!-- PAGE 25 — QUICK START -->
+        <section id="page-25" class="page-section hidden space-y-8">
+            <div><span class="text-xs font-bold text-electric uppercase tracking-wider">QUICK START</span><h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">"Kalau Anda Baru Mulai, Mulai dari Sini."</h2></div>
+            <div class="glass-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-4 max-w-2xl mx-auto">
+                <div class="grid grid-cols-2 gap-2 text-xs font-semibold"><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">1. Pilih produk</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">2. Tentukan ukuran</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">3. Tentukan bahan</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">4. Hitung layout</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">5. Hitung bahan</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">6. Hitung cetak</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">7. Hitung finishing</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">8. Tambahkan waste</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">9. Hitung HPP</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">10. Tentukan profit</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">11. Tentukan harga jual</div><div class="p-2 rounded bg-slate-100 dark:bg-slate-800">12. Kirim quotation</div></div>
+                <button onclick="navigateToPage(8)" class="w-full py-4 rounded-xl bg-electric text-white font-extrabold text-base shadow-lg shadow-electric/30 transition hover:scale-[1.02]">🚀 MULAI KALKULATOR</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM NAV ==================== -->
+    <nav class="no-print fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-navy-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 sm:hidden">
+        <div class="grid grid-cols-5 h-16 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+            <button onclick="navigateToPage(1)" class="flex flex-col items-center justify-center gap-1 hover:text-electric"><i class="fa-solid fa-house text-base"></i> Home</button>
+            <button onclick="toggleTocModal(true)" class="flex flex-col items-center justify-center gap-1 hover:text-electric"><i class="fa-solid fa-list-ul text-base"></i> Isi</button>
+            <button onclick="navigateToPage(8)" class="flex flex-col items-center justify-center gap-1 text-electric"><i class="fa-solid fa-calculator text-lg"></i> HPP</button>
+            <button onclick="toggleSearchModal(true)" class="flex flex-col items-center justify-center gap-1 hover:text-electric"><i class="fa-solid fa-magnifying-glass text-base"></i> Cari</button>
+            <button onclick="handlePrintOrPdf()" class="flex flex-col items-center justify-center gap-1 text-emerald-500"><i class="fa-solid fa-print text-base"></i> Print</button>
+        </div>
+    </nav>
+
+    <footer class="no-print fixed bottom-4 right-4 z-30 hidden sm:flex items-center gap-2 bg-white/90 dark:bg-navy-900/90 p-2 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 backdrop-blur-md">
+        <button onclick="changePage(-1)" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-electric hover:text-white font-extrabold text-xs transition flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i> Sebelumnya</button>
+        <span id="footerPageNumber" class="text-xs font-black px-2 text-slate-600 dark:text-slate-300">1 / 20</span>
+        <button onclick="changePage(1)" class="p-3 rounded-xl bg-electric text-white hover:bg-electricHover font-extrabold text-xs transition flex items-center gap-2">Berikutnya <i class="fa-solid fa-arrow-right"></i></button>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="tocModal" class="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-2xl max-h-[85vh] rounded-3xl p-6 overflow-hidden flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800"><h3 class="font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-list-ul text-electric"></i> Daftar Isi</h3><button onclick="toggleTocModal(false)" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+            <div id="tocModalGrid" class="flex-1 overflow-y-auto py-4 space-y-2 custom-scrollbar"></div>
+        </div>
+    </div>
+
+    <div id="searchModal" class="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-start justify-center pt-20 p-4">
+        <div class="glass-card w-full max-w-xl rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3 bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-300 dark:border-slate-700"><i class="fa-solid fa-magnifying-glass text-electric"></i><input type="text" id="searchInput" oninput="handleSearchQuery()" placeholder="Cari bahan, produk, rumus, atau kalkulator..." class="w-full bg-transparent text-sm font-bold focus:outline-none"><button onclick="toggleSearchModal(false)" class="text-xs text-slate-400 hover:text-slate-600">ESC</button></div>
+            <div id="searchResultsList" class="max-h-60 overflow-y-auto space-y-2 custom-scrollbar"></div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- ==================== SCRIPT ==================== -->
+    <script>
+        // ==================== CONFIG ====================
+        const CONFIG = {
+            brandName: "MASTER PERCETAKAN",
+            whatsappNumber: "6285294396578",
+            cartUrl: "",
+            websiteUrl: window.location.href,
+            instagramUrl: "",
+            logoUrl: ""
+        };
+
+        let currentPage = 1;
+        const TOTAL_PAGES = 25;
+        let quotationItems = [];
+
+        const CHAPTERS = [
+            { id: 1, title: "Cover & Utama", icon: "fa-book-open", page: 1 },
+            { id: 2, title: "Pengantar Penting", icon: "fa-hand-paper", page: 2 },
+            { id: 3, title: "Daftar Isi Interaktif", icon: "fa-list", page: 3 },
+            { id: 4, title: "Katalog Produk Percetakan", icon: "fa-boxes-packing", page: 4 },
+            { id: 5, title: "Ukuran Kertas & Layout", icon: "fa-border-all", page: 5 },
+            { id: 6, title: "Katalog Bahan Material", icon: "fa-scroll", page: 6 },
+            { id: 7, title: "Formula & Rumus Wajib", icon: "fa-square-root-variable", page: 7 },
+            { id: 8, title: "Kalkulator HPP Universal", icon: "fa-calculator", page: 8 },
+            { id: 9, title: "Simulasi Kartu Nama & Brosur", icon: "fa-id-card", page: 9 },
+            { id: 10, title: "Kalkulator Stiker & Banner", icon: "fa-tags", page: 10 },
+            { id: 11, title: "Panduan Finishing", icon: "fa-wand-magic-sparkles", page: 11 },
+            { id: 12, title: "Markup vs Margin Profit", icon: "fa-chart-line", page: 12 },
+            { id: 13, title: "Matriks Harga Grosir", icon: "fa-layer-group", page: 13 },
+            { id: 14, title: "Paket Bundling Usaha", icon: "fa-cubes", page: 14 },
+            { id: 15, title: "Form Order WhatsApp", icon: "fa-brands fa-whatsapp", page: 15 },
+            { id: 16, title: "Checklist Pre-Press", icon: "fa-check-double", page: 16 },
+            { id: 17, title: "Simulator Bisnis", icon: "fa-chart-pie", page: 17 },
+            { id: 18, title: "Glosarium Percetakan", icon: "fa-book-bookmark", page: 18 },
+            { id: 19, title: "Kelulusan & Sertifikat", icon: "fa-certificate", page: 19 },
+            { id: 20, title: "Generator Surat Penawaran", icon: "fa-file-invoice-dollar", page: 20 },
+            { id: 25, title: "Quick Start", icon: "fa-bolt", page: 25 }
+        ];
+
+        const PRODUCTS_DATA = [
+            { name: "Kartu Nama Box", cat: "kertas", size: "9 x 5.5 cm", material: "Art Carton 260gsm", method: "Digital Offset", margin: "40% - 60%", difficulty: "Rendah" },
+            { name: "Brosur / Flyer A5", cat: "kertas", size: "14.8 x 21 cm", material: "Art Paper 120/150gsm", method: "Offset / Digital", margin: "30% - 50%", difficulty: "Sedang" },
+            { name: "Stiker Cut Vinyl", cat: "stiker", size: "Custom Shape", material: "Sticker Vinyl Transparan/Glos", method: "Kiss Cut / Die Cut", margin: "50% - 100%", difficulty: "Sedang" },
+            { name: "Banner Spanduk Flexi", cat: "banner", size: "Custom Meter", material: "Flexi China 280/340g", method: "Large Format Outdoor", margin: "40% - 70%", difficulty: "Rendah" },
+            { name: "Kaos Sablon DTF", cat: "apparel", size: "S to XXL", material: "Cotton Combed 30s", method: "DTF Printing", margin: "35% - 60%", difficulty: "Tinggi" },
+            { name: "Mug Sublimasi", cat: "merchandise", size: "11 oz Standard", material: "Mug Keramik Coating", method: "Sublimation Heat Press", margin: "40% - 80%", difficulty: "Rendah" },
+            { name: "Undangan Pernikahan", cat: "kertas", size: "21 x 29.7 cm", material: "Jasmine / Concorde", method: "Offset + Hot Print", margin: "50% - 100%", difficulty: "Sedang" },
+            { name: "Nota NCR 2 Ply", cat: "kertas", size: "14 x 21 cm", material: "NCR Paper", method: "Digital / Offset", margin: "30% - 45%", difficulty: "Rendah" },
+            { name: "Kemasan Box", cat: "packaging", size: "Custom", material: "Karton / Duplex", method: "Die Cut + Pond", margin: "40% - 70%", difficulty: "Tinggi" }
+        ];
+
+        const MATERIALS_DATA = [
+            { name: "Art Carton 260/310gsm", type: "Kertas Tebal", uses: "Kartu Nama, Cover Buku, Hangtag", finish: "Laminasi Doff/Glossy" },
+            { name: "Art Paper 120/150gsm", type: "Kertas Licin", uses: "Brosur, Flyer, Catalog Inside", finish: "Varnish / Vernis" },
+            { name: "Sticker Vinyl Graftac", type: "Stiker Outdoor", uses: "Stiker Motor, Label Botol Waterproof", finish: "Laminasi Dingin" },
+            { name: "Flexi Outdoor 280g", type: "Spanduk Meteran", uses: "Banner Promosi Toko, Billboard", finish: "Mata Ayam & Press" },
+            { name: "HVS 70/80gsm", type: "Kertas Standar", uses: "Nota, Kop Surat, Dokumen", finish: "Potong" },
+            { name: "BC 200/230gsm", type: "Kertas Duplex", uses: "Kemasan Box, Undangan", finish: "Die Cut + Laminasi" }
+        ];
+
+        const PREPRESS_CHECKLIST = [
+            "Ukuran dimensi desain sesuai pesanan (P × L cm)",
+            "Resolusi gambar minimal 300 DPI",
+            "Mode warna sudah CMYK (bukan RGB)",
+            "Margin Bleed minimal 2-3mm sekeliling",
+            "Font teks sudah di-Convert Outline (Ctrl+Q)",
+            "Bahan kertas dan gramasi sudah dikonfirmasi",
+            "Finishing laminasi/potong sudah tercatat",
+            "DP / Pembayaran awal sudah diterima"
+        ];
+
+        const GLOSSARY = [
+            { term: "Bleed", def: "Area tambahan cetak diluar garis potong (biasanya 2-3mm) untuk mencegah garis putih saat pemotongan." },
+            { term: "CMYK", def: "Model warna cetak fisik: Cyan, Magenta, Yellow, Key/Black." },
+            { term: "GSM (Grammage)", def: "Gram per Square Meter, ukuran berat/ketebalan kertas." },
+            { term: "Imposisi", def: "Proses merangkai susunan halaman/produk dalam lembar acuan cetak." },
+            { term: "HPP", def: "Harga Pokok Penjualan = total biaya produksi untuk satu unit produk." },
+            { term: "Markup", def: "Metode penetapan harga dengan menambahkan persentase ke HPP." },
+            { term: "Margin", def: "Metode penetapan harga di mana profit dihitung dari harga jual." },
+            { term: "Kiss Cut", def: "Teknik potong stiker hanya pada lapisan vinyl tanpa memotong backing paper." },
+            { term: "Die Cut", def: "Teknik potong presisi menggunakan pisau cetakan (die) untuk bentuk tertentu." }
+        ];
+
+        // ==================== INIT ====================
+        window.onload = function() {
+            loadSavedState();
+            renderTocGrid();
+            renderProducts();
+            renderMaterials();
+            renderPrepressChecklist();
+            renderGlossary();
+            calculateLayout();
+            calculateMainHPP();
+            calculateBanner();
+            calculateSticker();
+            calculateMarkupVsMargin();
+            runBusinessSimulator();
+            checkCartButton();
+        };
+
+        // ==================== NAVIGATION ====================
+        function navigateToPage(pageNumber) {
+            if (pageNumber < 1 || pageNumber > TOTAL_PAGES) return;
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const targetSec = document.getElementById(`page-${pageNumber}`);
+            if (targetSec) targetSec.classList.remove('hidden');
+            currentPage = pageNumber;
+            localStorage.setItem('master_percetakan_page', pageNumber);
+            const progressPercent = Math.round((pageNumber / TOTAL_PAGES) * 100);
+            document.getElementById('topProgressBar').style.width = `${progressPercent}%`;
+            document.getElementById('readingProgressPercent').innerText = `Progress: ${progressPercent}%`;
+            document.getElementById('chapterProgressText').innerText = `BAB ${pageNumber.toString().padStart(2, '0')} / ${TOTAL_PAGES}`;
+            document.getElementById('footerPageNumber').innerText = `${pageNumber} / ${TOTAL_PAGES}`;
+            const badge = document.getElementById('userLevelBadge');
+            if (pageNumber <= 5) badge.innerText = "LEVEL 1 — PEMULA";
+            else if (pageNumber <= 12) badge.innerText = "LEVEL 2 — PELAJAR";
+            else if (pageNumber <= 18) badge.innerText = "LEVEL 3 — CALON JURAGAN";
+            else badge.innerText = "LEVEL 4 — MASTER PERCETAKAN";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageNumber >= 19) {
+                showToast("🎉 Selamat! Anda telah menyelesaikan Master Percetakan!");
+            }
+        }
+
+        function changePage(delta) { navigateToPage(currentPage + delta); }
+
+        function toggleTocModal(show) { document.getElementById('tocModal').classList.toggle('hidden', !show); }
+        function toggleSearchModal(show) { document.getElementById('searchModal').classList.toggle('hidden', !show); if (show) setTimeout(() => document.getElementById('searchInput').focus(), 100); }
+
+        // ==================== THEME ====================
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('master_percetakan_dark', document.documentElement.classList.contains('dark'));
+        }
+
+        function loadSavedState() {
+            if (localStorage.getItem('master_percetakan_dark') === 'true') document.documentElement.classList.add('dark');
+            const saved = localStorage.getItem('master_percetakan_page');
+            if (saved) navigateToPage(parseInt(saved));
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderTocGrid() {
+            const grid = document.getElementById('tocChaptersGrid');
+            const modal = document.getElementById('tocModalGrid');
+            let html = CHAPTERS.map(ch => `
+                <div onclick="navigateToPage(${ch.page}); toggleTocModal(false);" class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 hover:border-electric transition cursor-pointer flex items-center gap-3 group shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-electric/10 text-electric flex items-center justify-center font-bold text-base group-hover:bg-electric group-hover:text-white transition"><i class="fa-solid ${ch.icon}"></i></div>
+                    <div><span class="text-[10px] font-bold text-slate-400 block uppercase">BAB ${ch.id.toString().padStart(2, '0')}</span><h4 class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 group-hover:text-electric transition">${ch.title}</h4></div>
+                </div>
+            `).join('');
+            if (grid) grid.innerHTML = html;
+            if (modal) modal.innerHTML = html;
+        }
+
+        function renderProducts(catFilter = 'all') {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+            const filtered = catFilter === 'all' ? PRODUCTS_DATA : PRODUCTS_DATA.filter(p => p.cat === catFilter);
+            grid.innerHTML = filtered.map(p => `
+                <div class="glass-card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">${p.name}</h3>
+                    <div class="text-xs space-y-1 text-slate-500 dark:text-slate-400"><p><strong>Ukuran Umum:</strong> ${p.size}</p><p><strong>Bahan:</strong> ${p.material}</p><p><strong>Metode Cetak:</strong> ${p.method}</p></div>
+                    <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold">Margin: ${p.margin}</span><span class="text-slate-400">Kesulitan: ${p.difficulty}</span></div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.product-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-electric', 'text-white');
+                btn.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+            });
+            event.target.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+            event.target.classList.add('bg-electric', 'text-white');
+            renderProducts(category);
+        }
+
+        function renderMaterials() {
+            const grid = document.getElementById('materialsGrid');
+            if (!grid) return;
+            grid.innerHTML = MATERIALS_DATA.map(m => `
+                <div class="glass-card p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+                    <span class="px-2.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-bold text-[10px]">${m.type}</span>
+                    <h3 class="font-extrabold text-base text-slate-900 dark:text-white">${m.name}</h3>
+                    <p class="text-xs text-slate-500"><strong>Kegunaan:</strong> ${m.uses}</p>
+                    <p class="text-xs text-slate-500"><strong>Finishing Ideal:</strong> ${m.finish}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderPrepressChecklist() {
+            const container = document.getElementById('prepressChecklistGrid');
+            if (!container) return;
+            container.innerHTML = PREPRESS_CHECKLIST.map((item, idx) => `
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-100 transition">
+                    <input type="checkbox" onchange="updateChecklistProgress()" class="mt-0.5 rounded text-electric focus:ring-electric w-4 h-4">
+                    <span class="text-slate-700 dark:text-slate-300 font-medium">${item}</span>
+                </label>
+            `).join('');
+        }
+
+        function updateChecklistProgress() {
+            const boxes = document.querySelectorAll('#prepressChecklistGrid input[type="checkbox"]');
+            const checked = Array.from(boxes).filter(c => c.checked).length;
+            const badge = document.getElementById('checklistProgressBadge');
+            badge.innerText = `${checked} / ${boxes.length} SELESAI`;
+            if (checked === boxes.length) { badge.className = "px-3 py-1 rounded-full font-black text-xs bg-emerald-500 text-white shadow-md"; badge.innerText = "SIAP PRODUKSI! 🚀"; }
+        }
+
+        function renderGlossary() {
+            const container = document.getElementById('glossaryAccordionContainer');
+            if (!container) return;
+            container.innerHTML = GLOSSARY.map(g => `
+                <div class="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <h4 class="font-extrabold text-sm text-electric mb-1">${g.term}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">${g.def}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==================== LAYOUT CALCULATOR ====================
+        function applyLayoutPaperPreset() {
+            const val = document.getElementById('layoutPaperPreset').value;
+            if (val !== 'custom') { const parts = val.split(','); document.getElementById('layoutPaperW').value = parts[0]; document.getElementById('layoutPaperH').value = parts[1]; calculateLayout(); }
+        }
+
+        function calculateLayout() {
+            const pw = parseFloat(document.getElementById('layoutPaperW').value) || 0;
+            const ph = parseFloat(document.getElementById('layoutPaperH').value) || 0;
+            const iw = (parseFloat(document.getElementById('layoutItemW').value) || 0) + (parseFloat(document.getElementById('layoutBleed').value)/10 || 0)*2;
+            const ih = (parseFloat(document.getElementById('layoutItemH').value) || 0) + (parseFloat(document.getElementById('layoutBleed').value)/10 || 0)*2;
+            if (pw <= 0 || ph <= 0 || iw <= 0 || ih <= 0) return;
+            const portCols = Math.floor(pw / iw);
+            const portRows = Math.floor(ph / ih);
+            const portTotal = portCols * portRows;
+            const landCols = Math.floor(pw / ih);
+            const landRows = Math.floor(ph / iw);
+            const landTotal = landCols * landRows;
+            const bestTotal = Math.max(portTotal, landTotal);
+            document.getElementById('layoutTotalPcs').innerText = bestTotal;
+            document.getElementById('layoutPortraitCount').innerText = `${portTotal} pcs (${portCols}x${portRows})`;
+            document.getElementById('layoutLandscapeCount').innerText = `${landTotal} pcs (${landCols}x${landRows})`;
+            const canvas = document.getElementById('layoutCanvasVisual');
+            canvas.innerHTML = '';
+            for (let i = 0; i < Math.min(bestTotal, 30); i++) {
+                const box = document.createElement('div');
+                box.className = 'w-6 h-4 bg-brandYellow/80 rounded-[2px] border border-amber-600';
+                canvas.appendChild(box);
+            }
+        }
+
+        // ==================== HPP CALCULATOR ====================
+        function calculateMainHPP() {
+            const qty = parseFloat(document.getElementById('hppQty').value) || 0;
+            const pcsPerSheet = parseFloat(document.getElementById('hppPcsPerSheet').value) || 1;
+            const paperPrice = parseFloat(document.getElementById('hppPaperPrice').value) || 0;
+            const printPrice = parseFloat(document.getElementById('hppPrintPrice').value) || 0;
+            const finishingPrice = parseFloat(document.getElementById('hppFinishingPrice').value) || 0;
+            const designPrice = parseFloat(document.getElementById('hppDesignPrice').value) || 0;
+            const laborPrice = parseFloat(document.getElementById('hppLaborPrice').value) || 0;
+            const packingPrice = parseFloat(document.getElementById('hppPackingPrice').value) || 0;
+            const wastePercent = parseFloat(document.getElementById('hppWastePercent').value) || 0;
+            const marginPercent = parseFloat(document.getElementById('hppMarginPercent').value) || 0;
+            if (qty <= 0) return;
+            const rawSheets = Math.ceil(qty / pcsPerSheet);
+            const sheetsWithWaste = Math.ceil(rawSheets * (1 + wastePercent / 100));
+            const totalMaterial = sheetsWithWaste * paperPrice;
+            const totalPrint = sheetsWithWaste * printPrice;
+            const totalFinishing = qty * finishingPrice;
+            const totalOperational = designPrice + laborPrice + packingPrice;
+            const totalHpp = totalMaterial + totalPrint + totalFinishing + totalOperational;
+            const hppPerPcs = totalHpp / qty;
+            const sellingPriceTotal = marginPercent < 100 ? totalHpp / (1 - marginPercent / 100) : totalHpp * 2;
+            const pricePerPcs = sellingPriceTotal / qty;
+            const profitAmount = sellingPriceTotal - totalHpp;
+            document.getElementById('resTotalHpp').innerText = formatIDR(totalHpp);
+            document.getElementById('resHppPerPcs').innerText = `${formatIDR(hppPerPcs)} / pcs`;
+            document.getElementById('resSellingPrice').innerText = formatIDR(sellingPriceTotal);
+            document.getElementById('resPricePerPcs').innerText = formatIDR(pricePerPcs);
+            document.getElementById('resProfitAmount').innerText = formatIDR(profitAmount);
+            document.getElementById('resSheetCount').innerText = `${sheetsWithWaste} Lembar (inc. ${wastePercent}% waste)`;
+            document.getElementById('resMaterialCost').innerText = formatIDR(totalMaterial);
+            document.getElementById('resPrintCost').innerText = formatIDR(totalPrint);
+            document.getElementById('resOperationalCost').innerText = formatIDR(totalFinishing + totalOperational);
+        }
+
+        function resetHppCalculator() {
+            document.getElementById('hppQty').value = 500;
+            document.getElementById('hppPaperPrice').value = 2500;
+            document.getElementById('hppPrintPrice').value = 3000;
+            document.getElementById('hppWastePercent').value = 5;
+            document.getElementById('hppMarginPercent').value = 40;
+            calculateMainHPP();
+            showToast("Form kalkulator direset ke default.");
+        }
+
+        function copyHppResult() {
+            const hpp = document.getElementById('resTotalHpp').innerText;
+            const price = document.getElementById('resSellingPrice').innerText;
+            navigator.clipboard.writeText(`Ringkasan HPP Percetakan:\nTotal HPP: ${hpp}\nHarga Jual Rekomendasi: ${price}`);
+            showToast("Hasil perhitungan disalin!");
+        }
+
+        // ==================== BANNER CALC ====================
+        function calculateBanner() {
+            const w = parseFloat(document.getElementById('bannerW').value) || 0;
+            const h = parseFloat(document.getElementById('bannerH').value) || 0;
+            const costSq = parseFloat(document.getElementById('bannerCostSq').value) || 0;
+            const eyeletCost = parseFloat(document.getElementById('bannerEyeletCost').value) || 0;
+            const margin = parseFloat(document.getElementById('bannerMargin').value) || 0;
+            const area = w * h;
+            const hpp = (area * costSq) + eyeletCost;
+            const sellPrice = margin < 100 ? hpp / (1 - margin / 100) : hpp * 2;
+            document.getElementById('bannerAreaRes').innerText = `${area.toFixed(1)} m²`;
+            document.getElementById('bannerHppRes').innerText = formatIDR(hpp);
+            document.getElementById('bannerPriceRes').innerText = formatIDR(sellPrice);
+        }
+
+        // ==================== STICKER CALC ====================
+        function calculateSticker() {
+            const qty = parseFloat(document.getElementById('stkQty').value) || 0;
+            const sheetCost = parseFloat(document.getElementById('stkSheetCost').value) || 0;
+            const cutCost = parseFloat(document.getElementById('stkCutCost').value) || 0;
+            const pcsPerSheet = 50;
+            const sheets = Math.ceil(qty / pcsPerSheet);
+            const totalHpp = sheets * (sheetCost + cutCost);
+            const hppPcs = totalHpp / (qty || 1);
+            const pricePcs = hppPcs * 2;
+            document.getElementById('stkSheetsRes').innerText = `${sheets} Lembar A3+`;
+            document.getElementById('stkHppPcsRes').innerText = formatIDR(hppPcs);
+            document.getElementById('stkPricePcsRes').innerText = formatIDR(pricePcs);
+        }
+
+        // ==================== MARKUP VS MARGIN ====================
+        function calculateMarkupVsMargin() {
+            const hpp = parseFloat(document.getElementById('strategyHpp').value) || 0;
+            const percent = parseFloat(document.getElementById('strategyPercent').value) || 0;
+            const markupPrice = hpp * (1 + percent / 100);
+            const markupProfit = markupPrice - hpp;
+            const marginPrice = percent < 100 ? hpp / (1 - percent / 100) : hpp * 2;
+            const marginProfit = marginPrice - hpp;
+            document.getElementById('resMarkupPrice').innerText = formatIDR(markupPrice);
+            document.getElementById('resMarkupProfit').innerText = formatIDR(markupProfit);
+            document.getElementById('resMarginPrice').innerText = formatIDR(marginPrice);
+            document.getElementById('resMarginProfit').innerText = formatIDR(marginProfit);
+        }
+
+        // ==================== BUSINESS SIMULATOR ====================
+        function runBusinessSimulator() {
+            const daily = parseFloat(document.getElementById('simDailyOrders').value) || 0;
+            const price = parseFloat(document.getElementById('simAvgPrice').value) || 0;
+            const hpp = parseFloat(document.getElementById('simAvgHpp').value) || 0;
+            const monthlyOmzet = daily * price * 26;
+            const monthlyProfit = daily * (price - hpp) * 26;
+            const yearlyProfit = monthlyProfit * 12;
+            document.getElementById('simMonthlyOmzet').innerText = formatIDR(monthlyOmzet);
+            document.getElementById('simMonthlyProfit').innerText = formatIDR(monthlyProfit);
+            document.getElementById('simYearlyProfit').innerText = formatIDR(yearlyProfit);
+        }
+
+        // ==================== QUOTATION ====================
+        function addQuotationItem() {
+            const desc = document.getElementById('qItemDesc').value;
+            const qty = parseFloat(document.getElementById('qItemQty').value) || 0;
+            const price = parseFloat(document.getElementById('qItemPrice').value) || 0;
+            if (!desc || qty <= 0 || price <= 0) return;
+            quotationItems.push({ desc, qty, price, subtotal: qty * price });
+            renderQuotationTable();
+            document.getElementById('qItemDesc').value = '';
+        }
+
+        function renderQuotationTable() {
+            const tbody = document.getElementById('quoteItemsTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = quotationItems.map(item => `
+                <tr class="border-b border-slate-200 dark:border-slate-800">
+                    <td class="p-3 font-bold">${item.desc}</td>
+                    <td class="p-3">${item.qty}</td>
+                    <td class="p-3">${formatIDR(item.price)}</td>
+                    <td class="p-3 font-bold text-electric">${formatIDR(item.subtotal)}</td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== WHATSAPP ====================
+        function sendOrderToWhatsApp() {
+            const name = document.getElementById('orderCustName').value || 'Pelanggan';
+            const prod = document.getElementById('orderProduct').value || 'Kartu Nama';
+            const qty = document.getElementById('orderQty').value || '1 Box';
+            const msg = `Halo, saya ingin konsultasi percetakan.\n\nProduk: ${prod}\nUkuran: \nJumlah: ${qty}\nBahan: \nFinishing: \nDeadline: \n\nMohon dibantu estimasi harga.`;
+            const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        // ==================== SEARCH ====================
+        function handleSearchQuery() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultsBox = document.getElementById('searchResultsList');
+            if (!query) { resultsBox.innerHTML = ''; return; }
+            const matches = CHAPTERS.filter(c => c.title.toLowerCase().includes(query));
+            resultsBox.innerHTML = matches.map(m => `
+                <div onclick="navigateToPage(${m.page}); toggleSearchModal(false);" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-electric hover:text-white cursor-pointer transition text-xs font-bold flex justify-between items-center">
+                    <span>${m.title}</span><span class="text-[10px] uppercase opacity-75">BAB ${m.id}</span>
+                </div>
+            `).join('');
+        }
+
+        // ==================== PRINT / PDF ====================
+        function handlePrintOrPdf() { window.print(); }
+
+        // ==================== CERTIFICATE ====================
+        function generateCertificateModal() {
+            const name = document.getElementById('certUserName').value || 'Praktisi Percetakan';
+            showToast(`Sertifikat untuk ${name} sedang dicetak.`);
+            window.print();
+        }
+
+        // ==================== CHECK CART ====================
+        function checkCartButton() {
+            const cartBtn = document.querySelector('button[onclick*="cart"]');
+            if (cartBtn && CONFIG.cartUrl) {
+                cartBtn.onclick = function() { window.open(CONFIG.cartUrl, '_blank'); };
+            }
+        }
+
+        // ==================== UTILITIES ====================
+        function formatIDR(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number || 0);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'p-4 rounded-2xl bg-navy-900 text-white text-xs font-bold shadow-2xl border border-slate-700 pointer-events-auto transition duration-300 transform translate-y-2';
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.add('opacity-0'); setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        // ==================== KEYBOARD SHORTCUTS ====================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { toggleSearchModal(false); toggleTocModal(false); }
+            if (e.ctrlKey && e.key === 'k') { e.preventDefault(); toggleSearchModal(true); }
+            if (e.key === 'ArrowRight') changePage(1);
+            if (e.key === 'ArrowLeft') changePage(-1);
+        });
+    </script>
+</body>
+</html>
+        </div>
+    </div>
+</body>
+</html>
